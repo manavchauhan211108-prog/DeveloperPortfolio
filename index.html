@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manav Chauhan — Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .meta {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid #334155;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    section {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 1.15em;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    p {
+      color: #cbd5e1;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+      color: #f1f5f9;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .card a.btn {
+      display: inline-block;
+      align-self: flex-start;
+      text-decoration: none;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+    }
+
+    .card a.btn:hover {
+      opacity: 0.9;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      color: var(--accent);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155;
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Developer Portfolio</span>
+      <h1>Manav Chauhan</h1>
+      <p class="subtitle">B.Tech CSE (Artificial Intelligence &amp; Machine Learning) — K.R. Mangalam University</p>
+      <p class="meta">Batch 2026–2030 &middot; Roll No: 2601730375</p>
+      <nav>
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="Portfolio/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </nav>
+    </header>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I am a first-year B.Tech Computer Science &amp; Engineering student specialising in Artificial Intelligence
+        and Machine Learning at K.R. Mangalam University. I enjoy building practical Python applications,
+        automating everyday workflows with Linux and Bash scripting, and working with REST APIs and open-source tools
+        as I prepare for deeper coursework in Data Structures, Databases, and Machine Learning.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <span class="badge">Python</span>
+        <span class="badge">Linux CLI</span>
+        <span class="badge">Bash Shell Scripting</span>
+        <span class="badge">Git &amp; GitHub</span>
+        <span class="badge">REST APIs (curl &amp; jq)</span>
+        <span class="badge">SQLite</span>
+        <span class="badge">Matplotlib</span>
+        <span class="badge">HTML5 &amp; CSS3</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <div>
+            <h3>DeveloperPortfolio</h3>
+            <p>
+              End-to-end Semester 1 capstone featuring Linux system profiling, Bash automation scripts
+              (<code>sysinfo.sh</code> &amp; <code>backup.sh</code>), GitHub &amp; JSONPlaceholder REST API integration,
+              career roadmap, resume PDF, and this GitHub Pages site.
+            </p>
+          </div>
+          <a class="btn" href="https://github.com/manavchauhan211108-prog/DeveloperPortfolio" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Student Performance Analysis System</h3>
+            <p>
+              Python-based academic analytics tool powered by SQLite and Matplotlib to manage student records,
+              compute marks and grades, rank cohorts, and visualize subject-wise performance charts.
+            </p>
+          </div>
+          <a class="btn" href="https://github.com/manavchauhan211108-prog/STUDENT-PERFORMANCE-ANALYIS-SYSTEM" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="https://github.com/manavchauhan211108-prog" target="_blank" rel="noopener">
+          GitHub: github.com/manavchauhan211108-prog
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/manav-chauhan-a0ba78431/" target="_blank" rel="noopener">
+          LinkedIn: linkedin.com/in/manav-chauhan-a0ba78431
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Manav Chauhan &middot; Built with HTML5 &amp; CSS3 &middot; Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
