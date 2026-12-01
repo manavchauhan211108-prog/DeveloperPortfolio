@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+pycache/
+*.py[cod]
+*$py.class
+
+# Environment & Secrets
+.env
+.env.*
+
+# macOS / OS files
+.DS_Store
+Thumbs.db
+
+# Backups (stored outside repo, ignore if accidentally created inside)
+DeveloperPortfolio_Backups/
+*.tar.gz
